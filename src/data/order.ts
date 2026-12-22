@@ -137,11 +137,10 @@ export const SERVICES: OrderService[] = [
   },
   {
     slug: 'vat-registration',
-    hidden: true,
     title: 'VAT registration',
     category: 'Tax & SARS',
     summary: 'Register your business for VAT with SARS, compulsory or voluntary.',
-    price: 1500, // TODO confirm
+    price: 3500,
     turnaround: '5–10 business days',
     fields: [
       { name: 'entity_name', label: 'Entity name', type: 'text', required: true, placeholder: 'Acme (Pty) Ltd' },
