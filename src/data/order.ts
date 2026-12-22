@@ -147,7 +147,7 @@ export const SERVICES: OrderService[] = [
       { name: 'entity_name', label: 'Entity name', type: 'text', required: true, placeholder: 'Acme (Pty) Ltd' },
       { name: 'registration_number', label: 'Registration number', type: 'text', required: true, placeholder: 'CIPC / entity reg number' },
       { name: 'income_tax_number', label: 'Income tax number', type: 'text' },
-      { name: 'vat_basis', label: 'Basis of registration', type: 'radio', required: true, options: ['Compulsory (turnover > R1m)', 'Voluntary'] },
+      { name: 'vat_basis', label: 'Basis of registration', type: 'radio', required: true, options: ['Compulsory (turnover more than R2.3 million)', 'Voluntary'] },
       { name: 'estimated_turnover', label: 'Turnover (last 12 months / expected)', type: 'text', placeholder: 'e.g. R1.4 million' },
       { name: 'business_activity', label: 'Main business activity', type: 'text', wide: true },
     ],
