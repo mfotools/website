@@ -8,15 +8,17 @@ const tawk = 'https://embed.tawk.to/68c1af16551a1c19244f8324/1j4q97sou';
   hidden
   role="region"
   aria-label="Cookie notice"
-  class="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-xl rounded-xl border border-navy/10 bg-white p-4 text-sm text-slate-700 shadow-lg sm:inset-x-6"
+  class="fixed inset-x-0 bottom-0 z-50 border-t border-navy/10 bg-white text-[15px] leading-snug text-navy-ink"
 >
+  <div class="container-v flex flex-col gap-3 py-3 md:flex-row md:items-center md:justify-between md:gap-6">
   <p>
-    Our chat window (Tawk.to) uses cookies to keep your conversation going from page to page and to show us which
-    pages you're on while it's open. Decline and the chat stays off.
+    Our live chat (Tawk.to) uses cookies to keep your conversation going and show us which pages you're on.
+    Decline and chat stays off.
   </p>
-  <div class="mt-3 flex justify-end gap-2">
-    <button type="button" data-cookie-choice="declined" class="rounded-lg px-4 py-2 font-medium text-navy hover:bg-slate-100">Decline</button>
-    <button type="button" data-cookie-choice="ok" class="btn-primary !px-4 !py-2">OK</button>
+  <div class="grid shrink-0 grid-cols-2 gap-2 md:flex">
+    <button type="button" data-cookie-choice="declined" class="min-h-11 rounded-xl border border-navy/30 px-5 font-semibold text-navy hover:bg-slate-100 md:border-transparent">Decline</button>
+    <button type="button" data-cookie-choice="ok" class="min-h-11 rounded-xl bg-navy px-5 font-semibold text-white hover:bg-navy-soft">Allow chat</button>
+  </div>
   </div>
 </div>
 
@@ -25,8 +27,11 @@ const tawk = 'https://embed.tawk.to/68c1af16551a1c19244f8324/1j4q97sou';
     var choice = null;
     try { choice = localStorage.getItem('mfo-cookies'); } catch (e) { /* storage blocked: show the notice */ }
 
-    // LOGIC: opt-out, as on www.virta.co.za: the chat loads unless the visitor declined.
-    if (choice !== 'declined') {
+    // LOGIC: opt-in. The chat, and its cookies, load only once the visitor allows them.
+    var loaded = false;
+    function loadChat() {
+      if (loaded) return;
+      loaded = true;
       window.Tawk_API = window.Tawk_API || {};
       window.Tawk_LoadStart = new Date();
       var chat = document.createElement('script');
@@ -36,26 +41,33 @@ const tawk = 'https://embed.tawk.to/68c1af16551a1c19244f8324/1j4q97sou';
       chat.setAttribute('crossorigin', '*');
       document.head.appendChild(chat);
     }
+    if (choice === 'ok') loadChat();
 
     var notice = document.getElementById('cookie-notice');
     if (!notice) return;
-    if (!choice) notice.hidden = false;
+
+    // Pad the page while the bar shows, so the end of the footer can still be scrolled clear of it.
+    function show(open) {
+      notice.hidden = !open;
+      document.body.style.paddingBottom = open ? notice.offsetHeight + 'px' : '';
+    }
+    if (!choice) show(true);
 
     notice.addEventListener('click', function (e) {
       var button = e.target instanceof Element ? e.target.closest('[data-cookie-choice]') : null;
       if (!button) return;
       var value = button.getAttribute('data-cookie-choice');
       try { localStorage.setItem('mfo-cookies', value); } catch (err) { /* storage blocked: choice lasts this page only */ }
-      notice.hidden = true;
-      // LOGIC: whether the chat loaded was decided on page load; a reload applies a changed answer either way.
-      if ((value === 'declined') !== (choice === 'declined')) location.reload();
+      show(false);
+      if (value === 'ok') loadChat();
+      else if (loaded) location.reload(); // a running chat can only be removed by a reload
     });
 
     document.addEventListener('click', function (e) {
       var reopen = e.target instanceof Element ? e.target.closest('[data-cookie-reopen]') : null;
       if (!reopen) return;
       e.preventDefault();
-      notice.hidden = false;
+      show(true);
     });
   })();
 </script>

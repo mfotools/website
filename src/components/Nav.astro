@@ -1,20 +1,22 @@
 ---
+// The logo links home, so the desktop bar leaves Home out; the menu panel still lists it.
 const links = [
-  { href: '/', label: 'Home' },
   { href: '/services', label: 'Accounting Services' },
+  { href: '/order', label: 'Online Services' },
   { href: '/about', label: 'About' },
   { href: '/blog', label: 'Insights' },
   { href: '/faq', label: 'FAQ' },
-  { href: '/order', label: 'Online Services' },
   { href: '/partners', label: 'Partners' },
   { href: '/contact', label: 'Contact' },
 ];
+const menuLinks = [{ href: '/', label: 'Home' }, ...links];
 ---
 
 <!--
-  MOBILE MENU (20 Aug 2026). Below md every link was `hidden` with nothing replacing it, so a
+  MENU PANEL (20 Aug 2026; breakpoint raised Dec 2026). Below 1120px the links do not fit on one
+  line beside the logo and button, so the toggle takes over. Originally, below md every link was `hidden` with nothing replacing it, so a
   phone visitor saw only the logo and "Request a Quote" — Services, About, Insights, FAQ,
-  Online Services and Contact were live but unreachable by navigation. The toggle below md
+  Online Services and Contact were live but unreachable by navigation. The toggle
   opens a panel holding the full list.
 -->
 <header class="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
@@ -23,14 +25,14 @@ const links = [
       <img src="/logo.png" alt="MyFINANCE Online — accountants & business advisors" class="h-8 w-auto sm:h-10" />
     </a>
 
-    <div class="hidden items-center gap-8 md:flex">
+    <div class="hidden items-center gap-7 whitespace-nowrap min-[1120px]:flex">
       {links.map((l) => (
-        <a href={l.href} class="text-sm font-medium text-navy/70 transition-colors hover:text-navy">{l.label}</a>
+        <a href={l.href} class="text-[15px] font-medium text-navy underline-offset-[6px] hover:underline">{l.label}</a>
       ))}
     </div>
 
     <div class="flex shrink-0 items-center gap-2 sm:gap-3">
-      <a href="/contact#quote" class="btn-primary shrink-0 !px-3 !py-2 text-xs sm:!px-5 sm:!py-2.5 sm:text-sm">Request a Quote</a>
+      <a href="/contact#quote" class="btn-primary !hidden shrink-0 !px-5 !py-2.5 sm:!inline-flex">Request a quote</a>
 
       <button
         id="nav-toggle"
@@ -38,7 +40,7 @@ const links = [
         aria-label="Open menu"
         aria-expanded="false"
         aria-controls="nav-mobile"
-        class="-mr-2 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-navy/70 sm:h-10 sm:w-10 transition-colors hover:bg-slate-100 hover:text-navy md:hidden"
+        class="-mr-2 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-navy transition-colors hover:bg-slate-100 hover:text-navy min-[1120px]:hidden"
       >
         <svg data-icon="open" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
           <path d="M4 7h16M4 12h16M4 17h16" />
@@ -50,9 +52,9 @@ const links = [
     </div>
   </nav>
 
-  <div id="nav-mobile" class="hidden border-t border-slate-200 bg-white md:hidden">
+  <div id="nav-mobile" class="hidden border-t border-slate-200 bg-white min-[1120px]:hidden">
     <div class="container-v flex flex-col py-3">
-      {links.map((l) => (
+      {menuLinks.map((l) => (
         <a href={l.href} class="rounded-lg px-2 py-3 text-base font-medium text-navy/80 transition-colors hover:bg-sky-soft hover:text-navy">{l.label}</a>
       ))}
     </div>
@@ -84,10 +86,10 @@ const links = [
       if (e.key === 'Escape') setOpen(false);
     });
 
-    // Widening past the md breakpoint restores the desktop bar; leaving the panel open would
+    // Widening past the breakpoint restores the desktop bar; leaving the panel open would
     // otherwise strand a duplicate link list under it.
     window.addEventListener('resize', function () {
-      if (window.innerWidth >= 768) setOpen(false);
+      if (window.innerWidth >= 1120) setOpen(false);
     });
   })();
 </script>

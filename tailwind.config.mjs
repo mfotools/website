@@ -11,6 +11,7 @@ export default {
           DEFAULT: '#0f4c81', // primary deep blue (headings, dark buttons)
           deep: '#0a3a63', // deepest blue (hero / footer backgrounds)
           soft: '#1763a0', // lighter blue
+          ink: '#0a2a49', // darkest blue (text on orange buttons, card text)
         },
         sky: {
           DEFAULT: '#2485c7', // exact logo blue (links / accents)
